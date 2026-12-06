@@ -33,7 +33,8 @@
       "project": ["src/**/*.ts"]
     },
     ".": {
-      "entry": ["scripts/*.{mjs,cjs,ts}", "tools/**/*.{ts,mjs}"]
+      "entry": ["scripts/*.{mjs,cjs,ts}", "tools/**/*.{ts,mjs}"],
+      "ignore": ["games/**"]
     }
   },
   "ignoreExportsUsedInFile": {

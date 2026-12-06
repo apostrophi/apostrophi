@@ -18,7 +18,10 @@
     "apps/desktop/src/renderer/src/generated/**",
     "apps/extension/.output/**",
     "apps/extension/.wxt/**",
-    "apps/website/.next/**"
+    "apps/website/.next/**",
+    "games/cantilever/Cantilever.tango/**",
+    "games/cantilever/Cantilever.tangoextension/**",
+    "games/cantilever/test/fixtures/**"
   ],
   "jsPlugins": [
     { "name": "anti-slop", "specifier": "./tools/oxlint/anti-slop/index.ts" }

@@ -1,0 +1,3388 @@
+{
+  "components": [],
+  "graph": {
+    "comments": [
+      {
+        "id": "D987D594-2116-5221-AADE-3B995E95DE7E",
+        "origin": {
+          "x": 24,
+          "y": 48
+        },
+        "size": {
+          "width": 600,
+          "height": 456
+        },
+        "text": "Touch · the monument's finger and size feed the engine"
+      },
+      {
+        "id": "91F9178F-9405-5A4B-AC34-8BE6559F98C9",
+        "origin": {
+          "x": 24,
+          "y": 504
+        },
+        "size": {
+          "width": 600,
+          "height": 1104
+        },
+        "text": "Buttons · each tap pulses the engine"
+      },
+      {
+        "id": "BF24F7E2-3380-5A67-A7B7-27F02E83F1D9",
+        "origin": {
+          "x": 696,
+          "y": 48
+        },
+        "size": {
+          "width": 456,
+          "height": 1560
+        },
+        "text": "Engine · the puzzle, its state and what to say"
+      },
+      {
+        "id": "4C72E5A2-D465-574C-AE20-8B808A8501DC",
+        "origin": {
+          "x": 1176,
+          "y": 48
+        },
+        "size": {
+          "width": 456,
+          "height": 504
+        },
+        "text": "Feedback · sounds and haptics"
+      }
+    ],
+    "connections": [
+      {
+        "from": {
+          "node": "DC29A02E-0A84-5A4A-A698-429666C6AE7B",
+          "port": "down"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "down"
+        }
+      },
+      {
+        "from": {
+          "node": "DC29A02E-0A84-5A4A-A698-429666C6AE7B",
+          "port": "position"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "position"
+        }
+      },
+      {
+        "from": {
+          "node": "49487D3E-8AC1-51D7-AEC8-1788F0143598",
+          "port": "size"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "size"
+        }
+      },
+      {
+        "from": {
+          "node": "2682100D-3CC2-53B1-A3BE-24CD4633DF6D",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "previous"
+        }
+      },
+      {
+        "from": {
+          "node": "B7B2553B-6DA1-50C0-A477-8CFA6CDCD426",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "next"
+        }
+      },
+      {
+        "from": {
+          "node": "8FF322C2-C4E6-5471-ABE3-5EDB77018F4C",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "hint"
+        }
+      },
+      {
+        "from": {
+          "node": "9E05C39E-D7A7-571C-A73C-826E09BA99FF",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "sound"
+        }
+      },
+      {
+        "from": {
+          "node": "7B8D388F-5731-527A-AD1F-ABA6E0129F2C",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "reset"
+        }
+      },
+      {
+        "from": {
+          "node": "EE947E7F-5B9C-5F90-A565-1BF633FFD036",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "release"
+        }
+      },
+      {
+        "from": {
+          "node": "A1C036B4-80A5-58AB-A046-0A717E38EA38",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "replay"
+        }
+      },
+      {
+        "from": {
+          "node": "5D68A5C5-0CBE-5D89-AF27-ACBAA969B29A",
+          "port": "tapped"
+        },
+        "to": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "advance"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "scene"
+        },
+        "to": {
+          "node": "368B058B-4B8A-5158-A824-EBF9A611EB20",
+          "port": "ext.scene"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "numeral"
+        },
+        "to": {
+          "node": "4C56AF16-714F-55F2-A8FD-5CBB3AD159B9",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "title"
+        },
+        "to": {
+          "node": "E37BA395-DEE3-5184-A95F-52630486A131",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "subtitle"
+        },
+        "to": {
+          "node": "664C4302-4FFF-50F6-A268-E9D06CFA5DEB",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "toast"
+        },
+        "to": {
+          "node": "9BE01577-966E-5F7A-A824-BAEC9CB70CC3",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "releaseLabel"
+        },
+        "to": {
+          "node": "636486F1-E7B5-51FF-A909-9331141F90CF",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "victoryHeading"
+        },
+        "to": {
+          "node": "3102DBF0-D302-592D-AEAF-A1CA40005E0A",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "victoryTitle"
+        },
+        "to": {
+          "node": "AC4E2771-F1B2-58BA-A671-2CAF3EFA40A0",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "victoryNote"
+        },
+        "to": {
+          "node": "0A2300FC-0B15-578D-A3EC-569D577077B5",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "nextLabel"
+        },
+        "to": {
+          "node": "B087C966-9422-58D3-A486-47630BEC1CC2",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "progress"
+        },
+        "to": {
+          "node": "2F7D9813-0924-565A-A419-0489781EF0DF",
+          "port": "text"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "subtitleOpacity"
+        },
+        "to": {
+          "node": "4175EC36-40A1-5F56-A878-40081E21458F",
+          "port": "opacity"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "toastOpacity"
+        },
+        "to": {
+          "node": "B2DDEC1D-F5DD-53BE-AA2A-95A52A8912BF",
+          "port": "opacity"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "cueOpacity"
+        },
+        "to": {
+          "node": "9EC89A8C-2D1D-5A1A-A79D-3293D0A757EA",
+          "port": "opacity"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "won"
+        },
+        "to": {
+          "node": "4560FC0B-A1CC-5183-A28A-9C05072B46C0",
+          "port": "visible"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "soundSymbol"
+        },
+        "to": {
+          "node": "F543E045-6063-5675-AB6D-0F1096D0D032",
+          "port": "symbol"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "2B37B131-5D52-50D7-A91C-B91D4C003716",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "2B37B131-5D52-50D7-A91C-B91D4C003716",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "9703A15B-542A-5522-A1E6-73BB0AAB362B",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "9703A15B-542A-5522-A1E6-73BB0AAB362B",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "FA72394D-7CAC-5A6C-AE63-58B6EE757612",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "FA72394D-7CAC-5A6C-AE63-58B6EE757612",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "B759773C-EB98-597E-A10C-CA5D5BFD980B",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "B759773C-EB98-597E-A10C-CA5D5BFD980B",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "4175EC36-40A1-5F56-A878-40081E21458F",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "4175EC36-40A1-5F56-A878-40081E21458F",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "9EC89A8C-2D1D-5A1A-A79D-3293D0A757EA",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeBorder"
+        },
+        "to": {
+          "node": "9EC89A8C-2D1D-5A1A-A79D-3293D0A757EA",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chrome"
+        },
+        "to": {
+          "node": "939F68C6-CAD8-59F3-A950-E7F6E52C5BA5",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "E37BA395-DEE3-5184-A95F-52630486A131",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "664C4302-4FFF-50F6-A268-E9D06CFA5DEB",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "55CD7442-2694-56B0-A503-BD85234B6108",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "636486F1-E7B5-51FF-A909-9331141F90CF",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "D939CDAA-33FF-56E4-AA06-740BF2D1D747",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "86D9D93A-2F24-5656-AD68-D5831317C1EC",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "D8F39151-6DF8-5ECA-AE86-5EAF5AA5C472",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "F543E045-6063-5675-AB6D-0F1096D0D032",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "chromeText"
+        },
+        "to": {
+          "node": "2497BA29-DB79-5B3A-A54E-23A39D6BCAF7",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "accent"
+        },
+        "to": {
+          "node": "4C56AF16-714F-55F2-A8FD-5CBB3AD159B9",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "accent"
+        },
+        "to": {
+          "node": "2F7D9813-0924-565A-A419-0489781EF0DF",
+          "port": "textColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "accent"
+        },
+        "to": {
+          "node": "8A65D0EA-DB0F-5F1B-A3B4-75C60D4B14D7",
+          "port": "fill"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "accent"
+        },
+        "to": {
+          "node": "939F68C6-CAD8-59F3-A950-E7F6E52C5BA5",
+          "port": "strokeColor"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "play"
+        },
+        "to": {
+          "node": "8C2F1FFD-4636-589D-AB90-007F0829A9D5",
+          "port": "trigger"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "soundName"
+        },
+        "to": {
+          "node": "8C2F1FFD-4636-589D-AB90-007F0829A9D5",
+          "port": "sound"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "haptic"
+        },
+        "to": {
+          "node": "2AC7E553-3D93-5587-A27C-2F44CE9C3CA7",
+          "port": "trigger"
+        }
+      },
+      {
+        "from": {
+          "node": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+          "port": "hapticStyle"
+        },
+        "to": {
+          "node": "2AC7E553-3D93-5587-A27C-2F44CE9C3CA7",
+          "port": "style"
+        }
+      }
+    ],
+    "nodes": [
+      {
+        "id": "368B058B-4B8A-5158-A824-EBF9A611EB20",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 96
+        },
+        "layerID": "318DC802-F5A7-5CCE-ADC6-04712DD0D556",
+        "custom": "com.apostrophi.cantilever/monument"
+      },
+      {
+        "id": "D939CDAA-33FF-56E4-AA06-740BF2D1D747",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 216
+        },
+        "layerID": "6A76C391-14F3-50D3-A099-6A6EEF45AD4F"
+      },
+      {
+        "id": "CC96A772-5793-57E6-ADCE-B6B01340F59D",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 336
+        },
+        "layerID": "CA7B3483-DEF3-5FD4-AB4D-87A1AB0C9B6B"
+      },
+      {
+        "id": "4C56AF16-714F-55F2-A8FD-5CBB3AD159B9",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 456
+        },
+        "layerID": "F5D230C3-4912-50E9-AA23-3C6F715AD37F"
+      },
+      {
+        "id": "5AF33C12-73ED-521A-AF18-873DBB2D9262",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 576
+        },
+        "layerID": "9B577E1F-FB9C-52D1-AA46-5B58154817A3"
+      },
+      {
+        "id": "E37BA395-DEE3-5184-A95F-52630486A131",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 696
+        },
+        "layerID": "BE10EC9B-95AB-5C37-A43F-878626761291"
+      },
+      {
+        "id": "86D9D93A-2F24-5656-AD68-D5831317C1EC",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 816
+        },
+        "layerID": "93E17A1C-78DB-51FE-A2BB-C91DF63EC672"
+      },
+      {
+        "id": "E3B492BE-5FD7-5D8B-AAF6-60C1658E0035",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 936
+        },
+        "layerID": "DAB518A7-85F8-53E2-AE10-FFC9B8DB6370"
+      },
+      {
+        "id": "2B37B131-5D52-50D7-A91C-B91D4C003716",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1056
+        },
+        "layerID": "E25DC5E4-A345-5C2F-AA96-2F421113D1B2"
+      },
+      {
+        "id": "D8F39151-6DF8-5ECA-AE86-5EAF5AA5C472",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1176
+        },
+        "layerID": "E8EEA958-5502-584D-AA28-22D364EE9A1C"
+      },
+      {
+        "id": "9703A15B-542A-5522-A1E6-73BB0AAB362B",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1296
+        },
+        "layerID": "A3101E10-25D9-5681-A7D4-7396E42D083C"
+      },
+      {
+        "id": "F543E045-6063-5675-AB6D-0F1096D0D032",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1416
+        },
+        "layerID": "A4D43F57-8258-5D04-A559-4B699CB906A6"
+      },
+      {
+        "id": "FA72394D-7CAC-5A6C-AE63-58B6EE757612",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1536
+        },
+        "layerID": "62E2E492-09D5-5E16-A0E8-BF563EF732D6"
+      },
+      {
+        "id": "2497BA29-DB79-5B3A-A54E-23A39D6BCAF7",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1656
+        },
+        "layerID": "7D2EA360-BDCE-5DAD-A16C-FF2E7166837C"
+      },
+      {
+        "id": "B759773C-EB98-597E-A10C-CA5D5BFD980B",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1776
+        },
+        "layerID": "EA3FDB84-B867-5ECA-A6FC-E74CE5F780B1"
+      },
+      {
+        "id": "50227944-B254-5F9D-A7F5-1B7CE77A1E0C",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 1896
+        },
+        "layerID": "FA4BE234-A3D3-503A-A6D0-93BA5EF5B10E"
+      },
+      {
+        "id": "664C4302-4FFF-50F6-A268-E9D06CFA5DEB",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2016
+        },
+        "layerID": "92DA0029-5202-57A1-A02F-E3DE888123F4"
+      },
+      {
+        "id": "4175EC36-40A1-5F56-A878-40081E21458F",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2136
+        },
+        "layerID": "D3B72925-531A-5449-A542-786AA262631D"
+      },
+      {
+        "id": "D4E89342-A51C-57E6-A207-E8A627F1A5CC",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2256
+        },
+        "layerID": "203F3722-D99F-556B-A722-23F09AA70F69"
+      },
+      {
+        "id": "9BE01577-966E-5F7A-A824-BAEC9CB70CC3",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2376
+        },
+        "layerID": "8919425A-3798-57AB-A828-74502AB50420"
+      },
+      {
+        "id": "B2DDEC1D-F5DD-53BE-AA2A-95A52A8912BF",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2496
+        },
+        "layerID": "E9C6C909-68A8-599B-AC0D-9EF4304BE841"
+      },
+      {
+        "id": "55CD7442-2694-56B0-A503-BD85234B6108",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2616
+        },
+        "layerID": "C7249EF1-217C-5BB9-A2EA-E53E2CB3B436"
+      },
+      {
+        "id": "9EC89A8C-2D1D-5A1A-A79D-3293D0A757EA",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2736
+        },
+        "layerID": "69D4D330-21DC-5147-A980-4CB8936B005C"
+      },
+      {
+        "id": "8A65D0EA-DB0F-5F1B-A3B4-75C60D4B14D7",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2856
+        },
+        "layerID": "FA71E316-4A57-59F1-AFD5-0F8CF17F4F45"
+      },
+      {
+        "id": "636486F1-E7B5-51FF-A909-9331141F90CF",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 2976
+        },
+        "layerID": "D4863FC1-0D04-5AE8-AF64-56A6D2FB1684"
+      },
+      {
+        "id": "939F68C6-CAD8-59F3-A950-E7F6E52C5BA5",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3096
+        },
+        "layerID": "9F03C945-1801-56CE-A853-5D571344B61B"
+      },
+      {
+        "id": "2F7D9813-0924-565A-A419-0489781EF0DF",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3216
+        },
+        "layerID": "EE4D26A2-8E65-594A-AE96-B1F9CE48B0A2"
+      },
+      {
+        "id": "C8405732-BC77-5546-AD54-24F18B4716BD",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3336
+        },
+        "layerID": "04800FAB-C106-56A4-A071-985FA8B1C799"
+      },
+      {
+        "id": "3102DBF0-D302-592D-AEAF-A1CA40005E0A",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3456
+        },
+        "layerID": "7790C67A-BB16-5AF3-AECC-7BC7C2EC0A0F"
+      },
+      {
+        "id": "AC4E2771-F1B2-58BA-A671-2CAF3EFA40A0",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3576
+        },
+        "layerID": "C79ABF81-E25D-555E-A096-743D58379486"
+      },
+      {
+        "id": "0A2300FC-0B15-578D-A3EC-569D577077B5",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3696
+        },
+        "layerID": "3B6BC53F-0067-5ED4-A07B-D31C2D5147A2"
+      },
+      {
+        "id": "CA8AD618-BCA8-5081-A971-A732AE0A583A",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3816
+        },
+        "layerID": "BCC946F2-4FA5-50C0-AC16-97848EAD4896"
+      },
+      {
+        "id": "6EC70627-53DC-55A7-A152-B865E0094A2C",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 3936
+        },
+        "layerID": "7BAB6F79-B82E-54F2-AD72-90F68A119C4C"
+      },
+      {
+        "id": "2480F4CE-7A6B-5668-A4CC-6F9F7691A6B2",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4056
+        },
+        "layerID": "6AC89789-43DC-5D03-AA42-AA782BF477DD"
+      },
+      {
+        "id": "B087C966-9422-58D3-A486-47630BEC1CC2",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4176
+        },
+        "layerID": "30476816-DFED-5F76-A50B-7174FC2F7ACB"
+      },
+      {
+        "id": "A76B366C-0BE3-53FA-A6B8-A17E6103FBD2",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4296
+        },
+        "layerID": "28B742F6-F8D9-52F1-A424-0372DCEDBF8A"
+      },
+      {
+        "id": "2EFA4E78-4D91-5226-A89D-E73C091D000E",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4416
+        },
+        "layerID": "E858C9CB-EC60-527C-ABBF-AEC684BFEF4E"
+      },
+      {
+        "id": "14699420-4CDD-5D49-AA4B-4BA9A717BB88",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4536
+        },
+        "layerID": "80C653C9-82BD-590D-A02A-9EC5916BEC83"
+      },
+      {
+        "id": "4560FC0B-A1CC-5183-A28A-9C05072B46C0",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4656
+        },
+        "layerID": "CDBD3CDD-9535-55F4-AABD-8F42A5CE64A3"
+      },
+      {
+        "id": "775B621B-9E00-509C-AC10-21C2AF1684F7",
+        "kind": "view",
+        "inputs": {},
+        "position": {
+          "x": 1680,
+          "y": 4776
+        },
+        "layerID": "9AA522A3-E9D1-5CA3-AB96-0899ACC18EFD"
+      },
+      {
+        "id": "7D8D4BF5-9CDA-5C78-A333-F1F8900B5DBF",
+        "kind": "com.apostrophi.cantilever/engine",
+        "inputs": {},
+        "position": {
+          "x": 720,
+          "y": 96
+        },
+        "name": "Cantilever Engine"
+      },
+      {
+        "id": "DC29A02E-0A84-5A4A-A698-429666C6AE7B",
+        "kind": "interaction",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 96
+        },
+        "name": "Monument Touch",
+        "layerID": "318DC802-F5A7-5CCE-ADC6-04712DD0D556"
+      },
+      {
+        "id": "49487D3E-8AC1-51D7-AEC8-1788F0143598",
+        "kind": "layerSize",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 336
+        },
+        "name": "Monument Size",
+        "layerID": "318DC802-F5A7-5CCE-ADC6-04712DD0D556"
+      },
+      {
+        "id": "2682100D-3CC2-53B1-A3BE-24CD4633DF6D",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 552
+        },
+        "name": "Previous Tap",
+        "layerID": "CA7B3483-DEF3-5FD4-AB4D-87A1AB0C9B6B"
+      },
+      {
+        "id": "B7B2553B-6DA1-50C0-A477-8CFA6CDCD426",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 672
+        },
+        "name": "Next Tap",
+        "layerID": "DAB518A7-85F8-53E2-AE10-FFC9B8DB6370"
+      },
+      {
+        "id": "8FF322C2-C4E6-5471-ABE3-5EDB77018F4C",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 792
+        },
+        "name": "Hint Button Tap",
+        "layerID": "A3101E10-25D9-5681-A7D4-7396E42D083C"
+      },
+      {
+        "id": "9E05C39E-D7A7-571C-A73C-826E09BA99FF",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 912
+        },
+        "name": "Sound Button Tap",
+        "layerID": "62E2E492-09D5-5E16-A0E8-BF563EF732D6"
+      },
+      {
+        "id": "7B8D388F-5731-527A-AD1F-ABA6E0129F2C",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 1032
+        },
+        "name": "Reset Button Tap",
+        "layerID": "EA3FDB84-B867-5ECA-A6FC-E74CE5F780B1"
+      },
+      {
+        "id": "EE947E7F-5B9C-5F90-A565-1BF633FFD036",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 1152
+        },
+        "name": "Release Button Tap",
+        "layerID": "9F03C945-1801-56CE-A853-5D571344B61B"
+      },
+      {
+        "id": "A1C036B4-80A5-58AB-A046-0A717E38EA38",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 1272
+        },
+        "name": "Replay Button Tap",
+        "layerID": "6AC89789-43DC-5D03-AA42-AA782BF477DD"
+      },
+      {
+        "id": "5D68A5C5-0CBE-5D89-AF27-ACBAA969B29A",
+        "kind": "tap",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 1392
+        },
+        "name": "Advance Button Tap",
+        "layerID": "E858C9CB-EC60-527C-ABBF-AEC684BFEF4E"
+      },
+      {
+        "id": "164440F6-10FD-5C3E-A7EC-641853114752",
+        "kind": "interaction",
+        "inputs": {},
+        "position": {
+          "x": 48,
+          "y": 1512
+        },
+        "name": "Victory Card Touch",
+        "layerID": "CDBD3CDD-9535-55F4-AABD-8F42A5CE64A3"
+      },
+      {
+        "id": "8C2F1FFD-4636-589D-AB90-007F0829A9D5",
+        "kind": "playSound",
+        "inputs": {
+          "volume": {
+            "type": "number",
+            "value": 0.6
+          }
+        },
+        "position": {
+          "x": 1200,
+          "y": 96
+        },
+        "name": "Play Sound"
+      },
+      {
+        "id": "2AC7E553-3D93-5587-A27C-2F44CE9C3CA7",
+        "kind": "hapticFeedback",
+        "inputs": {},
+        "position": {
+          "x": 1200,
+          "y": 336
+        },
+        "name": "Haptic"
+      }
+    ]
+  },
+  "screen": {
+    "id": "9AA522A3-E9D1-5CA3-AB96-0899ACC18EFD",
+    "kind": "screen",
+    "name": "Screen",
+    "properties": {
+      "fill": {
+        "type": "color",
+        "value": {
+          "red": 0.11372549019607843,
+          "green": 0.10980392156862745,
+          "blue": 0.16862745098039217,
+          "alpha": 1
+        }
+      },
+      "size": {
+        "type": "size",
+        "value": {
+          "width": 402,
+          "height": 874
+        }
+      }
+    },
+    "children": [
+      {
+        "id": "318DC802-F5A7-5CCE-ADC6-04712DD0D556",
+        "kind": "view",
+        "name": "Monument",
+        "properties": {
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 402,
+              "height": 874
+            }
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.8509803921568627,
+              "green": 0.596078431372549,
+              "blue": 0.5098039215686274,
+              "alpha": 1
+            }
+          }
+        },
+        "custom": {
+          "kind": "com.apostrophi.cantilever/monument",
+          "inputs": {},
+          "inputCount": 1
+        }
+      },
+      {
+        "id": "E25DC5E4-A345-5C2F-AA96-2F421113D1B2",
+        "kind": "view",
+        "name": "Chapter Pill",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 4
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 2
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 0
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 999
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.11372549019607843,
+              "green": 0.10980392156862745,
+              "blue": 0.16862745098039217,
+              "alpha": 0.78
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.984313725490196,
+              "green": 0.9529411764705882,
+              "blue": 0.9098039215686274,
+              "alpha": 0.22
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 10
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Fixed"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 100,
+              "height": 44
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 12,
+              "y": 60
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "CA7B3483-DEF3-5FD4-AB4D-87A1AB0C9B6B",
+            "kind": "view",
+            "name": "Previous",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 8
+              },
+              "paddingHorizontal": {
+                "type": "number",
+                "value": 0
+              },
+              "paddingVertical": {
+                "type": "number",
+                "value": 0
+              },
+              "cornerRadius": {
+                "type": "number",
+                "value": 999
+              },
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.11372549019607843,
+                  "green": 0.10980392156862745,
+                  "blue": 0.16862745098039217,
+                  "alpha": 0
+                }
+              },
+              "strokeColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.22
+                }
+              },
+              "strokeWidth": {
+                "type": "number",
+                "value": 0
+              },
+              "backgroundBlur": {
+                "type": "number",
+                "value": 0
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 34,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "6A76C391-14F3-50D3-A099-6A6EEF45AD4F",
+                "kind": "symbol",
+                "name": "Previous Glyph",
+                "properties": {
+                  "symbol": {
+                    "type": "text",
+                    "value": "chevron.left"
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 1
+                    }
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 15,
+                      "height": 15
+                    }
+                  },
+                  "position": {
+                    "type": "point",
+                    "value": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "F5D230C3-4912-50E9-AA23-3C6F715AD37F",
+            "kind": "text",
+            "name": "Numeral",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "I"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 16
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 700
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "fontFamily": {
+                "type": "text",
+                "value": "New York"
+              }
+            }
+          },
+          {
+            "id": "9B577E1F-FB9C-52D1-AA46-5B58154817A3",
+            "kind": "text",
+            "name": "Title Dot",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "·"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 14
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 400
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.45
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              }
+            }
+          },
+          {
+            "id": "BE10EC9B-95AB-5C37-A43F-878626761291",
+            "kind": "text",
+            "name": "Title",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "The Aqueduct"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 16
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "fontFamily": {
+                "type": "text",
+                "value": "New York"
+              },
+              "singleLine": {
+                "type": "bool",
+                "value": true
+              }
+            }
+          },
+          {
+            "id": "DAB518A7-85F8-53E2-AE10-FFC9B8DB6370",
+            "kind": "view",
+            "name": "Next",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 8
+              },
+              "paddingHorizontal": {
+                "type": "number",
+                "value": 0
+              },
+              "paddingVertical": {
+                "type": "number",
+                "value": 0
+              },
+              "cornerRadius": {
+                "type": "number",
+                "value": 999
+              },
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.11372549019607843,
+                  "green": 0.10980392156862745,
+                  "blue": 0.16862745098039217,
+                  "alpha": 0
+                }
+              },
+              "strokeColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.22
+                }
+              },
+              "strokeWidth": {
+                "type": "number",
+                "value": 0
+              },
+              "backgroundBlur": {
+                "type": "number",
+                "value": 0
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 34,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "93E17A1C-78DB-51FE-A2BB-C91DF63EC672",
+                "kind": "symbol",
+                "name": "Next Glyph",
+                "properties": {
+                  "symbol": {
+                    "type": "text",
+                    "value": "chevron.right"
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 1
+                    }
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 15,
+                      "height": 15
+                    }
+                  },
+                  "position": {
+                    "type": "point",
+                    "value": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "FA4BE234-A3D3-503A-A6D0-93BA5EF5B10E",
+        "kind": "view",
+        "name": "Actions",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "End"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 6
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 1,
+              "y": 0
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": -12,
+              "y": 61
+            }
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 138,
+              "height": 42
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "A3101E10-25D9-5681-A7D4-7396E42D083C",
+            "kind": "view",
+            "name": "Hint Button",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 8
+              },
+              "paddingHorizontal": {
+                "type": "number",
+                "value": 0
+              },
+              "paddingVertical": {
+                "type": "number",
+                "value": 0
+              },
+              "cornerRadius": {
+                "type": "number",
+                "value": 999
+              },
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.11372549019607843,
+                  "green": 0.10980392156862745,
+                  "blue": 0.16862745098039217,
+                  "alpha": 0.78
+                }
+              },
+              "strokeColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.22
+                }
+              },
+              "strokeWidth": {
+                "type": "number",
+                "value": 1
+              },
+              "backgroundBlur": {
+                "type": "number",
+                "value": 10
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 42,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "E8EEA958-5502-584D-AA28-22D364EE9A1C",
+                "kind": "symbol",
+                "name": "Hint Glyph",
+                "properties": {
+                  "symbol": {
+                    "type": "text",
+                    "value": "questionmark"
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 1
+                    }
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 17,
+                      "height": 17
+                    }
+                  },
+                  "position": {
+                    "type": "point",
+                    "value": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "62E2E492-09D5-5E16-A0E8-BF563EF732D6",
+            "kind": "view",
+            "name": "Sound Button",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 8
+              },
+              "paddingHorizontal": {
+                "type": "number",
+                "value": 0
+              },
+              "paddingVertical": {
+                "type": "number",
+                "value": 0
+              },
+              "cornerRadius": {
+                "type": "number",
+                "value": 999
+              },
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.11372549019607843,
+                  "green": 0.10980392156862745,
+                  "blue": 0.16862745098039217,
+                  "alpha": 0.78
+                }
+              },
+              "strokeColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.22
+                }
+              },
+              "strokeWidth": {
+                "type": "number",
+                "value": 1
+              },
+              "backgroundBlur": {
+                "type": "number",
+                "value": 10
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 42,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "A4D43F57-8258-5D04-A559-4B699CB906A6",
+                "kind": "symbol",
+                "name": "Sound Glyph",
+                "properties": {
+                  "symbol": {
+                    "type": "text",
+                    "value": "speaker.wave.2.fill"
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 1
+                    }
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 17,
+                      "height": 17
+                    }
+                  },
+                  "position": {
+                    "type": "point",
+                    "value": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": "EA3FDB84-B867-5ECA-A6FC-E74CE5F780B1",
+            "kind": "view",
+            "name": "Reset Button",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 8
+              },
+              "paddingHorizontal": {
+                "type": "number",
+                "value": 0
+              },
+              "paddingVertical": {
+                "type": "number",
+                "value": 0
+              },
+              "cornerRadius": {
+                "type": "number",
+                "value": 999
+              },
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.11372549019607843,
+                  "green": 0.10980392156862745,
+                  "blue": 0.16862745098039217,
+                  "alpha": 0.78
+                }
+              },
+              "strokeColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.22
+                }
+              },
+              "strokeWidth": {
+                "type": "number",
+                "value": 1
+              },
+              "backgroundBlur": {
+                "type": "number",
+                "value": 10
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 42,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "7D2EA360-BDCE-5DAD-A16C-FF2E7166837C",
+                "kind": "symbol",
+                "name": "Reset Glyph",
+                "properties": {
+                  "symbol": {
+                    "type": "text",
+                    "value": "arrow.counterclockwise"
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 1
+                    }
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 17,
+                      "height": 17
+                    }
+                  },
+                  "position": {
+                    "type": "point",
+                    "value": {
+                      "x": 0,
+                      "y": 0
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "D3B72925-531A-5449-A542-786AA262631D",
+        "kind": "view",
+        "name": "Subtitle Pill",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 8
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 14
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 7
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 18
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.11372549019607843,
+              "green": 0.10980392156862745,
+              "blue": 0.16862745098039217,
+              "alpha": 0.78
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.984313725490196,
+              "green": 0.9529411764705882,
+              "blue": 0.9098039215686274,
+              "alpha": 0.22
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 8
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 100,
+              "height": 42
+            }
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 0
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 116
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "92DA0029-5202-57A1-A02F-E3DE888123F4",
+            "kind": "text",
+            "name": "Subtitle",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "Turn the brass viaduct and slide the lower gate into alignment."
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 12.5
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 500
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 320,
+                  "height": 20
+                }
+              },
+              "textAlignment": {
+                "type": "text",
+                "value": "Center"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "E9C6C909-68A8-599B-AC0D-9EF4304BE841",
+        "kind": "view",
+        "name": "Toast Pill",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 7
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 14
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 0
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 999
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.09803921568627451,
+              "green": 0.08627450980392157,
+              "blue": 0.1411764705882353,
+              "alpha": 0.88
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.9568627450980393,
+              "green": 0.7803921568627451,
+              "blue": 0.3215686274509804,
+              "alpha": 1
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 10
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Fixed"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 100,
+              "height": 30
+            }
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 0
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 116
+            }
+          },
+          "opacity": {
+            "type": "number",
+            "value": 0
+          }
+        },
+        "children": [
+          {
+            "id": "203F3722-D99F-556B-A722-23F09AA70F69",
+            "kind": "text",
+            "name": "Toast Diamond",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "◆"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 10
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              }
+            }
+          },
+          {
+            "id": "8919425A-3798-57AB-A828-74502AB50420",
+            "kind": "text",
+            "name": "Toast",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "PERSPECTIVE ALIGNED"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 11
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "fontFamily": {
+                "type": "text",
+                "value": "SF Mono"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "69D4D330-21DC-5147-A980-4CB8936B005C",
+        "kind": "view",
+        "name": "Cue",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 8
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 14
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 0
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 999
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.11372549019607843,
+              "green": 0.10980392156862745,
+              "blue": 0.16862745098039217,
+              "alpha": 0.78
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.984313725490196,
+              "green": 0.9529411764705882,
+              "blue": 0.9098039215686274,
+              "alpha": 0.22
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 10
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Fixed"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 100,
+              "height": 28
+            }
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 1
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": -150
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "C7249EF1-217C-5BB9-A2EA-E53E2CB3B436",
+            "kind": "text",
+            "name": "Cue Words",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "Tap or drag the dotted cranks and stone blocks"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 12
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 500
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "9F03C945-1801-56CE-A853-5D571344B61B",
+        "kind": "view",
+        "name": "Release Button",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Horizontal"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 10
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 24
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 0
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 999
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.11372549019607843,
+              "green": 0.10980392156862745,
+              "blue": 0.16862745098039217,
+              "alpha": 0.78
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.9568627450980393,
+              "green": 0.7803921568627451,
+              "blue": 0.3215686274509804,
+              "alpha": 1
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1.5
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 12
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Fixed"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 100,
+              "height": 48
+            }
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 1
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": -78
+            }
+          },
+          "shadowColor": {
+            "type": "color",
+            "value": {
+              "red": 0,
+              "green": 0,
+              "blue": 0,
+              "alpha": 0.22
+            }
+          },
+          "shadowRadius": {
+            "type": "number",
+            "value": 24
+          },
+          "shadowOffset": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 8
+            }
+          }
+        },
+        "children": [
+          {
+            "id": "FA71E316-4A57-59F1-AFD5-0F8CF17F4F45",
+            "kind": "ellipse",
+            "name": "Marble Dot",
+            "properties": {
+              "fill": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 11,
+                  "height": 11
+                }
+              },
+              "position": {
+                "type": "point",
+                "value": {
+                  "x": 0,
+                  "y": 0
+                }
+              }
+            }
+          },
+          {
+            "id": "D4863FC1-0D04-5AE8-AF64-56A6D2FB1684",
+            "kind": "text",
+            "name": "Release Label",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "Release Marble"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 13
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "EE4D26A2-8E65-594A-AE96-B1F9CE48B0A2",
+        "kind": "text",
+        "name": "Progress",
+        "properties": {
+          "text": {
+            "type": "text",
+            "value": "●  ○  ○  ○  ○"
+          },
+          "fontSize": {
+            "type": "number",
+            "value": 11
+          },
+          "fontWeight": {
+            "type": "number",
+            "value": 600
+          },
+          "textColor": {
+            "type": "color",
+            "value": {
+              "red": 0.9568627450980393,
+              "green": 0.7803921568627451,
+              "blue": 0.3215686274509804,
+              "alpha": 1
+            }
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 1
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": -46
+            }
+          }
+        }
+      },
+      {
+        "id": "CDBD3CDD-9535-55F4-AABD-8F42A5CE64A3",
+        "kind": "view",
+        "name": "Victory Card",
+        "properties": {
+          "layout": {
+            "type": "text",
+            "value": "Stack"
+          },
+          "axis": {
+            "type": "text",
+            "value": "Vertical"
+          },
+          "alignment": {
+            "type": "text",
+            "value": "Center"
+          },
+          "distribution": {
+            "type": "text",
+            "value": "Center"
+          },
+          "spacing": {
+            "type": "number",
+            "value": 8
+          },
+          "paddingHorizontal": {
+            "type": "number",
+            "value": 24
+          },
+          "paddingVertical": {
+            "type": "number",
+            "value": 26
+          },
+          "cornerRadius": {
+            "type": "number",
+            "value": 22
+          },
+          "fill": {
+            "type": "color",
+            "value": {
+              "red": 0.08627450980392157,
+              "green": 0.0784313725490196,
+              "blue": 0.13333333333333333,
+              "alpha": 0.9
+            }
+          },
+          "strokeColor": {
+            "type": "color",
+            "value": {
+              "red": 0.9568627450980393,
+              "green": 0.7803921568627451,
+              "blue": 0.3215686274509804,
+              "alpha": 1
+            }
+          },
+          "strokeWidth": {
+            "type": "number",
+            "value": 1
+          },
+          "backgroundBlur": {
+            "type": "number",
+            "value": 16
+          },
+          "widthMode": {
+            "type": "text",
+            "value": "Fixed"
+          },
+          "heightMode": {
+            "type": "text",
+            "value": "Auto"
+          },
+          "size": {
+            "type": "size",
+            "value": {
+              "width": 340,
+              "height": 42
+            }
+          },
+          "anchor": {
+            "type": "point",
+            "value": {
+              "x": 0.5,
+              "y": 0.5
+            }
+          },
+          "position": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 0
+            }
+          },
+          "shadowColor": {
+            "type": "color",
+            "value": {
+              "red": 0,
+              "green": 0,
+              "blue": 0,
+              "alpha": 0.22
+            }
+          },
+          "shadowRadius": {
+            "type": "number",
+            "value": 24
+          },
+          "shadowOffset": {
+            "type": "point",
+            "value": {
+              "x": 0,
+              "y": 8
+            }
+          },
+          "visible": {
+            "type": "bool",
+            "value": false
+          }
+        },
+        "children": [
+          {
+            "id": "04800FAB-C106-56A4-A071-985FA8B1C799",
+            "kind": "text",
+            "name": "Victory Ornament",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "◇"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 24
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 400
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              }
+            }
+          },
+          {
+            "id": "7790C67A-BB16-5AF3-AECC-7BC7C2EC0A0F",
+            "kind": "text",
+            "name": "Victory Heading",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "CHAPTER I COMPLETE"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 11
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.9568627450980393,
+                  "green": 0.7803921568627451,
+                  "blue": 0.3215686274509804,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "fontFamily": {
+                "type": "text",
+                "value": "SF Mono"
+              }
+            }
+          },
+          {
+            "id": "C79ABF81-E25D-555E-A096-743D58379486",
+            "kind": "text",
+            "name": "Victory Title",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "The Aqueduct"
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 30
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 600
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 1
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "fontFamily": {
+                "type": "text",
+                "value": "New York"
+              }
+            }
+          },
+          {
+            "id": "3B6BC53F-0067-5ED4-A07B-D31C2D5147A2",
+            "kind": "text",
+            "name": "Victory Note",
+            "properties": {
+              "text": {
+                "type": "text",
+                "value": "The sanctuary stone resonates."
+              },
+              "fontSize": {
+                "type": "number",
+                "value": 14
+              },
+              "fontWeight": {
+                "type": "number",
+                "value": 400
+              },
+              "textColor": {
+                "type": "color",
+                "value": {
+                  "red": 0.984313725490196,
+                  "green": 0.9529411764705882,
+                  "blue": 0.9098039215686274,
+                  "alpha": 0.78
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 292,
+                  "height": 20
+                }
+              },
+              "textAlignment": {
+                "type": "text",
+                "value": "Center"
+              }
+            }
+          },
+          {
+            "id": "BCC946F2-4FA5-50C0-AC16-97848EAD4896",
+            "kind": "view",
+            "name": "Victory Gap",
+            "properties": {
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 10,
+                  "height": 10
+                }
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Fixed"
+              },
+              "heightMode": {
+                "type": "text",
+                "value": "Fixed"
+              }
+            }
+          },
+          {
+            "id": "80C653C9-82BD-590D-A02A-9EC5916BEC83",
+            "kind": "view",
+            "name": "Victory Actions",
+            "properties": {
+              "layout": {
+                "type": "text",
+                "value": "Stack"
+              },
+              "axis": {
+                "type": "text",
+                "value": "Horizontal"
+              },
+              "alignment": {
+                "type": "text",
+                "value": "Center"
+              },
+              "distribution": {
+                "type": "text",
+                "value": "Center"
+              },
+              "spacing": {
+                "type": "number",
+                "value": 10
+              },
+              "widthMode": {
+                "type": "text",
+                "value": "Auto"
+              },
+              "size": {
+                "type": "size",
+                "value": {
+                  "width": 260,
+                  "height": 42
+                }
+              }
+            },
+            "children": [
+              {
+                "id": "6AC89789-43DC-5D03-AA42-AA782BF477DD",
+                "kind": "view",
+                "name": "Replay Button",
+                "properties": {
+                  "layout": {
+                    "type": "text",
+                    "value": "Stack"
+                  },
+                  "axis": {
+                    "type": "text",
+                    "value": "Horizontal"
+                  },
+                  "alignment": {
+                    "type": "text",
+                    "value": "Center"
+                  },
+                  "distribution": {
+                    "type": "text",
+                    "value": "Center"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "value": 8
+                  },
+                  "paddingHorizontal": {
+                    "type": "number",
+                    "value": 18
+                  },
+                  "paddingVertical": {
+                    "type": "number",
+                    "value": 0
+                  },
+                  "cornerRadius": {
+                    "type": "number",
+                    "value": 999
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 0
+                    }
+                  },
+                  "strokeColor": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 0.32
+                    }
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "value": 1
+                  },
+                  "backgroundBlur": {
+                    "type": "number",
+                    "value": 0
+                  },
+                  "widthMode": {
+                    "type": "text",
+                    "value": "Auto"
+                  },
+                  "heightMode": {
+                    "type": "text",
+                    "value": "Fixed"
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 100,
+                      "height": 42
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "7BAB6F79-B82E-54F2-AD72-90F68A119C4C",
+                    "kind": "text",
+                    "name": "Replay Label",
+                    "properties": {
+                      "text": {
+                        "type": "text",
+                        "value": "Replay"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "value": 13
+                      },
+                      "fontWeight": {
+                        "type": "number",
+                        "value": 600
+                      },
+                      "textColor": {
+                        "type": "color",
+                        "value": {
+                          "red": 0.984313725490196,
+                          "green": 0.9529411764705882,
+                          "blue": 0.9098039215686274,
+                          "alpha": 1
+                        }
+                      },
+                      "widthMode": {
+                        "type": "text",
+                        "value": "Auto"
+                      },
+                      "heightMode": {
+                        "type": "text",
+                        "value": "Auto"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "E858C9CB-EC60-527C-ABBF-AEC684BFEF4E",
+                "kind": "view",
+                "name": "Advance Button",
+                "properties": {
+                  "layout": {
+                    "type": "text",
+                    "value": "Stack"
+                  },
+                  "axis": {
+                    "type": "text",
+                    "value": "Horizontal"
+                  },
+                  "alignment": {
+                    "type": "text",
+                    "value": "Center"
+                  },
+                  "distribution": {
+                    "type": "text",
+                    "value": "Center"
+                  },
+                  "spacing": {
+                    "type": "number",
+                    "value": 8
+                  },
+                  "paddingHorizontal": {
+                    "type": "number",
+                    "value": 18
+                  },
+                  "paddingVertical": {
+                    "type": "number",
+                    "value": 0
+                  },
+                  "cornerRadius": {
+                    "type": "number",
+                    "value": 999
+                  },
+                  "fill": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.9568627450980393,
+                      "green": 0.7803921568627451,
+                      "blue": 0.3215686274509804,
+                      "alpha": 1
+                    }
+                  },
+                  "strokeColor": {
+                    "type": "color",
+                    "value": {
+                      "red": 0.984313725490196,
+                      "green": 0.9529411764705882,
+                      "blue": 0.9098039215686274,
+                      "alpha": 0.22
+                    }
+                  },
+                  "strokeWidth": {
+                    "type": "number",
+                    "value": 0
+                  },
+                  "backgroundBlur": {
+                    "type": "number",
+                    "value": 0
+                  },
+                  "widthMode": {
+                    "type": "text",
+                    "value": "Auto"
+                  },
+                  "heightMode": {
+                    "type": "text",
+                    "value": "Fixed"
+                  },
+                  "size": {
+                    "type": "size",
+                    "value": {
+                      "width": 100,
+                      "height": 42
+                    }
+                  }
+                },
+                "children": [
+                  {
+                    "id": "30476816-DFED-5F76-A50B-7174FC2F7ACB",
+                    "kind": "text",
+                    "name": "Advance Label",
+                    "properties": {
+                      "text": {
+                        "type": "text",
+                        "value": "Next Monument"
+                      },
+                      "fontSize": {
+                        "type": "number",
+                        "value": 13
+                      },
+                      "fontWeight": {
+                        "type": "number",
+                        "value": 600
+                      },
+                      "textColor": {
+                        "type": "color",
+                        "value": {
+                          "red": 0.09411764705882353,
+                          "green": 0.09019607843137255,
+                          "blue": 0.1411764705882353,
+                          "alpha": 1
+                        }
+                      },
+                      "widthMode": {
+                        "type": "text",
+                        "value": "Auto"
+                      },
+                      "heightMode": {
+                        "type": "text",
+                        "value": "Auto"
+                      }
+                    }
+                  },
+                  {
+                    "id": "28B742F6-F8D9-52F1-A424-0372DCEDBF8A",
+                    "kind": "symbol",
+                    "name": "Advance Glyph",
+                    "properties": {
+                      "symbol": {
+                        "type": "text",
+                        "value": "chevron.right"
+                      },
+                      "fill": {
+                        "type": "color",
+                        "value": {
+                          "red": 0.09411764705882353,
+                          "green": 0.09019607843137255,
+                          "blue": 0.1411764705882353,
+                          "alpha": 1
+                        }
+                      },
+                      "size": {
+                        "type": "size",
+                        "value": {
+                          "width": 11,
+                          "height": 11
+                        }
+                      },
+                      "position": {
+                        "type": "point",
+                        "value": {
+                          "x": 0,
+                          "y": 0
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "version": 5
+}
