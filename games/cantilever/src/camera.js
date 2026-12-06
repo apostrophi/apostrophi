@@ -1,17 +1,17 @@
-// The isometric camera: the original's orthographic view down (1, 1, 1), fitted to the
-// view's size the same way (a phone in portrait keeps the monument's width on screen).
+// The isometric camera: the original's orthographic view down (1, 1, 1). Tango's scene
+// view spans its field of view across the view's shorter side, so the monument's
+// half-width W fills the shorter side whatever the view's size.
+
+function sceneHalfWidth(chapter) {
+  return chapter.portraitHalfWidth || 3.55;
+}
 
 function Camera(chapter, width, height) {
   const w = width > 0 ? width : 402;
   const h = height > 0 ? height : 874;
-  const aspect = w / Math.max(1, h);
-  let half = chapter.cameraHalfHeight || 4.8;
-  const halfWidth = chapter.portraitHalfWidth || 3.55;
-  if (aspect < 1)
-    half = Math.max(half * 1.05, halfWidth / Math.max(0.42, aspect));
   this.width = w;
   this.height = h;
-  this.scale = h / (2 * half); // points per world unit
+  this.scale = Math.min(w, h) / (2 * sceneHalfWidth(chapter)); // points per world unit
   this.target = iso(chapter.cameraTarget || [0, 2, 0]);
 }
 
@@ -22,9 +22,3 @@ Camera.prototype.project = function (p) {
     this.height / 2 - (q.v - this.target.v) * this.scale,
   ];
 };
-
-// Depth for painting back to front: larger is nearer the eye.
-// oxlint-disable-next-line no-unused-vars -- used by view.js, which is joined after this file.
-function depthOf(p) {
-  return p[0] + p[1] + p[2];
-}

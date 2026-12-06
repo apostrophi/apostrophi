@@ -3,12 +3,7 @@
   "root": false,
   "extends": "//",
   "files": {
-    "includes": [
-      "**",
-      "!Cantilever.tango",
-      "!Cantilever.tangoextension",
-      "!test/fixtures/tango-canvas.js"
-    ]
+    "includes": ["**", "!Cantilever.tango"]
   },
   "overrides": [
     {

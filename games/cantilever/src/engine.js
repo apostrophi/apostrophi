@@ -1,11 +1,12 @@
-// The Cantilever Engine patch: touches on the monument become turns and slides, the
-// marble runs, and what to draw and say goes out on the outputs.
+// The Cantilever Engine: touches on the stage become turns and slides, the marble
+// runs, and where the moving objects stand, what to say and what to play go out on the
+// outputs.
 //
-// Inputs (extension.json): down, position, size from the monument view; pulses from
-// the buttons. Outputs: scene (JSON for the Monument view), the words and states of
-// the chrome, and one sound and one haptic pulse a frame at most.
-
-everyFrame = true;
+// scripts/build.mjs puts the `inputs = {...}` and `outputs = {...}` declarations and
+// `everyFrame = true` above the joined files. Inputs: down, position and size from the
+// Stage view; pulses from the buttons. Outputs: which chapter's scene is visible, the
+// ports of the moving objects in numbered slots (slot12_x and so on, see writeScene),
+// the words and states of the chrome, and one sound and one haptic pulse a frame at most.
 
 var TAP_SLOP = 18; // points a finger may wander and still be a tap
 var HANDLE_REACH = 56; // points from a mechanism's handle that still grab it
@@ -65,7 +66,6 @@ var game = {
   interacted: false,
   victoryAnim: 0,
   showVictory: false,
-  trail: [],
   opticalKeys: {},
   muted: false,
   heard: [],
@@ -85,7 +85,6 @@ function loadChapter(index) {
   game.subtitleTimer = SUBTITLE_SECONDS;
   game.victoryAnim = 0;
   game.showVictory = false;
-  game.trail = [];
   game.opticalKeys = opticalKeys();
 }
 
@@ -112,7 +111,6 @@ function release() {
   if (game.sim.isRunning()) {
     game.sim.resetMarble();
   } else {
-    game.trail = [];
     game.victoryAnim = 0;
     game.sim.releaseMarble();
   }
@@ -303,45 +301,88 @@ function round(n) {
   return Math.round(n * 1000) / 1000;
 }
 
-function sceneState(camera) {
+// The visible chapter's moving objects, in the order the build numbered their slots.
+var dynamicCache = [];
+function dynamicObjects(index) {
+  if (!dynamicCache[index])
+    dynamicCache[index] = sceneObjects(CHAPTERS[index]).filter(isDynamic);
+  return dynamicCache[index];
+}
+
+var SLOT_PORTS = [
+  "x",
+  "y",
+  "z",
+  "rotationX",
+  "rotationY",
+  "rotationZ",
+  "scale",
+  "scaleX",
+  "scaleY",
+  "scaleZ",
+];
+var slotNames = [];
+function slotName(slot, port) {
+  if (!slotNames[slot]) {
+    const names = {};
+    for (let i = 0; i < SLOT_PORTS.length; i++)
+      names[SLOT_PORTS[i]] = `slot${slot + 1}_${SLOT_PORTS[i]}`;
+    slotNames[slot] = names;
+  }
+  return slotNames[slot][port];
+}
+
+// How strongly a mechanism's handle glows: brightly while hinted, softly while held.
+function glowOf(mechId) {
+  let amount = 0;
+  if (game.hintMechId === mechId && game.hintTimer > 0) amount = 0.58;
+  else if (game.drag && game.drag.mechId === mechId) amount = 0.24;
+  if (amount === 0) return 0;
+  return amount * 2.4 * (0.72 + 0.28 * Math.sin(game.elapsed * 4.2));
+}
+
+// Only the visible chapter's objects are placed; every chapter's scene takes its moving
+// objects from the same slots, and the hidden ones are not drawn.
+function writeScene(outputs) {
   const sim = game.sim;
   const chapter = sim.chapter;
   const mech = {};
-  const glow = {};
   for (let i = 0; i < chapter.mechanisms.length; i++) {
-    const m = chapter.mechanisms[i];
-    mech[m.id] = round(sim.getMechValue(m.id));
-    let amount = 0;
-    if (game.hintMechId === m.id && game.hintTimer > 0) amount = 0.58;
-    else if (game.drag && game.drag.mechId === m.id) amount = 0.24;
-    if (amount > 0) glow[m.id] = amount;
+    const id = chapter.mechanisms[i].id;
+    mech[id] = sim.getMechValue(id);
   }
   const wheels = {};
-  for (const id in sim.wheelSpins) wheels[id] = round(sim.wheelSpins[id].angle);
+  for (const id in sim.wheelSpins) wheels[id] = sim.wheelSpins[id].angle;
   const marble = sim.marble;
   const inPortal =
     marble.status === "portal" &&
     marble.portalTime / marble.portalDur > 0.28 &&
     marble.portalTime / marble.portalDur < 0.72;
-  const halos = sim.getOpticalConnections().map((c) => c.toPos.map(round));
-  return {
-    chapter: game.chapterIndex,
-    time: round(game.elapsed),
-    mech: mech,
-    glow: glow,
-    wheels: wheels,
-    marble: {
-      pos: marble.pos.map(round),
-      spin: round(marble.spinAngle),
-      status: marble.status,
-      hidden: inPortal,
-    },
-    trail: inPortal ? [] : game.trail.map((p) => p.map(round)),
-    halos: halos,
-    victory: round(game.victoryAnim),
-    width: camera.width,
-    height: camera.height,
-  };
+  const state = makeSceneState(
+    chapter,
+    mech,
+    wheels,
+    game.elapsed,
+    game.victoryAnim,
+    { pos: marble.pos, hidden: inPortal },
+  );
+  const list = dynamicObjects(game.chapterIndex);
+  for (let k = 0; k < list.length; k++) {
+    const ports = objectPorts(list[k], chapter, state);
+    ports.scale = ports.scaleX;
+    for (let p = 0; p < SLOT_PORTS.length; p++) {
+      const name = slotName(k, SLOT_PORTS[p]);
+      if (name in outputs) outputs[name] = ports[SLOT_PORTS[p]];
+    }
+  }
+  for (let c = 0; c < CHAPTERS.length; c++)
+    outputs[`chapter${c + 1}`] = c === game.chapterIndex;
+  for (let m = 0; m < 4; m++) {
+    const handle = chapter.mechanisms[m];
+    outputs[`glow${m + 1}`] = handle ? glowOf(handle.id) : 0;
+  }
+  outputs.petals = game.victoryAnim > 0;
+  outputs.petalsTime = game.victoryAnim;
 }
 
 function releaseLabel() {
@@ -403,12 +444,6 @@ function evaluate(inputs, outputs, time) {
   handleEvents();
 
   const marble = game.sim.marble;
-  if (game.sim.isRunning()) {
-    game.trail.unshift([marble.pos[0], marble.pos[1] + 0.145, marble.pos[2]]);
-    if (game.trail.length > 8) game.trail.pop();
-  } else if (marble.status === "idle") {
-    game.trail = [];
-  }
 
   const chapter = game.sim.chapter;
   const toastShown = game.toastTimer > 0;
@@ -420,7 +455,7 @@ function evaluate(inputs, outputs, time) {
   );
   fades.cue = ease(fades.cue, game.interacted ? 0 : 1, dt);
 
-  outputs.scene = sceneState(camera);
+  writeScene(outputs);
   outputs.numeral = chapter.numeral;
   outputs.title = chapter.title;
   outputs.subtitle = chapter.subtitle;

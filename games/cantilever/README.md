@@ -15,68 +15,85 @@ you are looking. Then release the marble and watch it run to the crown.
 
 ## What is here
 
-- `Cantilever.tango/`: the Tango document. One iPhone screen (402 × 874) holds the
-  Monument view, the chapter pill, the hint, sound and reset buttons, the release
-  button and the victory card. It also carries a copy of the extension.
-- `Cantilever.tangoextension/`: the extension the document uses.
-  - **Cantilever Engine** (patch): runs the game every frame. Touches come in from an
-    Interaction on the Monument and the buttons' taps come in as pulses. The scene,
-    the chrome's words and colors, and sounds and haptics go out.
-  - **Monument** (view): draws the engine's scene: blocks, mechanisms, the marble,
-    water and light.
-- `src/`: the source both are made from. `chapters.js` (levels and palettes), `sim.js`
-  (the marble and mechanisms), `camera.js` (the isometric projection), `engine.js`
-  (the patch) and `view.js` (the drawing).
-- `scripts/build.mjs`: writes the extension and the document from `src/`.
-- `test/`: runs the generated scripts the way Tango runs them. A vendored copy of
-  Tango's canvas recorder is in `test/fixtures/tango-canvas.js` (MIT).
-- `preview/`: a browser page that hosts the same scripts, for looking without a Mac.
+- `Cantilever.tango/`: the Tango document, a single `document.json`. It uses only
+  what Tango has built in, with no extension:
+  - **Five scene views**, one a chapter, inside a full-screen **Stage** view. Each is
+    Tango's 3D view (drawn by Metal), made of boxes, cylinders, cones, tori and a
+    sphere for the marble. Only the current chapter's scene is visible.
+  - **Cantilever Engine**, a JavaScript patch stored in the document. It runs the game
+    every frame. Touches come in from an Interaction on the Stage and the buttons' taps
+    come in as pulses. Out go which scene is visible, where the moving stones, the
+    marble and the crown stand, the chrome's words and colors, and sounds and haptics.
+  - The chrome: the chapter pill, the hint, sound and reset buttons, the subtitle, the
+    release button, the progress dots and the victory card.
+- `src/`: the source. `chapters.js` (levels and palettes), `sim.js` (the marble and
+  mechanisms), `camera.js` (the isometric projection used for touch), `scene.js` (the
+  objects of each monument and where to put them for Tango's camera) and `engine.js`
+  (the patch).
+- `scripts/build.mjs`: writes the document. `scripts/document.mjs` makes it, and
+  `scripts/tango.mjs` is a port of Tango's scene math and shading that the build uses to
+  choose colors and the tests use to check the picture.
+- `test/`: runs the engine as Tango runs a JavaScript patch (`test/harness.mjs`) and
+  checks what the scene views show.
+- `preview/`: a browser preview. It still expects the old extension and is being
+  rebuilt.
 
-## Play it in Tango
+## How it is drawn
 
-1. Open `Cantilever.tango` in Tango.
-2. The bar above the graph offers to install the extension the document carries.
-   Accept it. You can also open `Cantilever.tangoextension` from the Finder.
-3. Play in the Viewer. Tap or drag a dotted crank or block to turn or slide it, then
-   press **Release Marble**.
+The original is an orthographic view down the (1, 1, 1) diagonal. Tango's scene camera
+has perspective only, with a field of view of at least 5 degrees, so the camera stands
+far away (about 81 units) at that diagonal. What remains of the perspective is undone
+object by object (`correct` in `src/scene.js`): each object is moved toward the line of
+sight, scaled and turned a little so the camera shows it where the orthographic view
+would. No object is longer than 1.25 units, so the correction holds within each one.
+Objects that never move are stored in the document already placed. The engine places
+the moving ones every frame through numbered outputs (`slot12_x` and so on) cabled into
+every chapter's scene. Ports that would hardly change are left uncabled.
 
-To work on the extension and see changes as you save, use **Link Folder for
-Development…** in the Extensions window (Option-Command-E) and pick
-`Cantilever.tangoextension`.
+Each palette's scene has its own light, chosen so a stone block's top, right and left
+faces come out near the palette's three tones once Tango lights and tones them.
 
-### On an iPhone
+## Play it
 
-Tango's iPhone player does not run extensions yet. A document's extensions are kept
-for their ports, and they compute and draw nothing. **Play on iPhone** therefore
-shows the chrome over an empty Monument until Tango's player supports extensions.
-Until then, play in the Mac's Viewer.
+Open `Cantilever.tango` in Tango and play in the Viewer. There is nothing to install.
+Tap or drag a dotted crank or block to turn or slide it, then press **Release Marble**.
+
+Since it uses only built-in scene views and a document JavaScript patch, Tango's iPhone
+player should run it too.
+
+### Not yet checked in Tango
+
+This version has not been run in Tango yet. It was checked against Tango's source and by
+the tests below, which port Tango's math to JavaScript. The colors are a prediction from
+a port of Tango's shading, without its shadows. The correction bends the scene very
+slightly in 3D, so ray-traced shadows might show hairline gaps between neighbouring
+pieces, and that can only be judged in Tango.
 
 ## Build and test
 
 Node 22 or later. Nothing to install.
 
 ```sh
-node scripts/build.mjs          # write the extension and the document from src/
-node scripts/build.mjs --check  # fail if they are out of date
+node scripts/build.mjs          # write the document from src/
+node scripts/build.mjs --check  # fail if it is out of date
 node --test test/*.test.mjs
 ```
 
 The tests check these things:
 
 - Each chapter is unsolved at the start and is won once solved.
-- The game can be played to the end with taps alone.
-- Sliders follow a drag along their rails.
-- A drawing stays within Tango's limit of 20,000 steps.
-- The manifest only uses what Tango accepts.
+- The game can be played to the end with taps alone, and sliders follow a drag.
+- The engine declares its ports as Tango reads them, and every cable starts and ends at
+  a port that exists.
+- With the engine's outputs cabled in, every corner of every object shows within 0.75
+  points of where the orthographic view puts it, at 402 × 874 and 390 × 844, for every
+  mechanism at every stop and between stops, and on the first frame of a new chapter.
+- No object is longer than 1.25 units, and none has `scale` cabled while storing a size
+  along its axes.
+- A frame of the engine takes under 2 ms on average.
+- The lit colors of each palette's blocks (printed as a table).
 
 ## Preview in a browser
 
-Serve this folder and open `preview/index.html`. The engine and the Monument view are
-the generated scripts. The buttons and labels are redrawn in HTML.
-
-```sh
-python3 -m http.server --directory . 8000   # then open http://localhost:8000/preview/
-```
-
-`node scripts/preview-shots.mjs <folder>` takes pictures of every chapter with
-Playwright. Playwright is not a dependency of this repository.
+The browser preview in `preview/` is being rebuilt for the scene views. Until then it
+does not show this version.
