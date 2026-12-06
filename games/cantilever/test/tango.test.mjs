@@ -23,7 +23,13 @@ import {
   toneTargets,
   trueCorners,
 } from "../scripts/document.mjs";
-import { corners, litFace, screenPoint, sizeOf } from "../scripts/tango.mjs";
+import {
+  corners,
+  litFace,
+  placement,
+  screenPoint,
+  sizeOf,
+} from "../scripts/tango.mjs";
 import { loadPatch, resolveScenes } from "./harness.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -345,9 +351,50 @@ function engineState(engine) {
   );
 }
 
+const VIEW = [1 / Math.sqrt(3), 1 / Math.sqrt(3), 1 / Math.sqrt(3)];
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// The corners (by index, as `corners` numbers them) on the eye's side of every axis of
+// a box whose true corners are `truth`: one, or more where an axis is edge-on.
+function eyeCorners(truth) {
+  let picks = [0];
+  for (let i = 0; i < 3; i++) {
+    const along = truth[1 << i].map((v, j) => v - truth[0][j]);
+    const toward = dot3(along, VIEW);
+    if (Math.abs(toward) < 1e-6 * Math.hypot(...along))
+      picks = picks.flatMap((k) => [k, k | (1 << i)]);
+    else if (toward > 0) picks = picks.map((k) => k | (1 << i));
+  }
+  return new Set(picks);
+}
+
+// Whether the box with corners `outer` holds every point of `inner`.
+function holds(outer, inner) {
+  const o = outer[0];
+  const axes = [1, 2, 4].map((k) => outer[k].map((v, j) => v - o[j]));
+  return inner.every((p) =>
+    axes.every((a) => {
+      const t =
+        dot3(
+          p.map((v, j) => v - o[j]),
+          a,
+        ) / dot3(a, a);
+      return t > -1e-9 && t < 1 + 1e-9;
+    }),
+  );
+}
+
 // The worst distance, in points, between Tango's picture and the orthographic one, for
-// every object of the visible chapter, with the engine's last outputs cabled in.
-function worstError(engine, out, width, height) {
+// every object of the visible chapter.
+// - With `grow` (the default), the engine's last outputs are cabled into the document
+//   as Tango shows it. Each object is grown by GROW on its hidden sides, so only the
+//   corner on the eye's side of all three axes stays put: it must be within 0.75 pt, and
+//   every other corner within 0.75 pt more than the growth can move it. `error` is the
+//   larger of the first and how far the others are beyond their allowance; `eye` and
+//   `other` are the plain worst of each.
+// - Without, each object is placed by the correction alone, ungrown, and all eight
+//   corners must be within 0.75 pt.
+function worstError(engine, out, width, height, grow = true) {
   const index = engine.context.game.chapterIndex;
   const chapter = CHAPTERS[index];
   const name = `Chapter ${chapter.numeral} Scene`;
@@ -356,12 +403,18 @@ function worstError(engine, out, width, height) {
     assert.equal(s.visible, other === name, `${other} visible: ${s.visible}`);
   const scene = scenes[name];
   const camera = new shared.Camera(chapter, width, height);
+  const allowance = shared.GROW * camera.scale * Math.SQRT2;
   const state = engineState(engine);
-  let worst = { error: 0, name: "" };
+  const worst = { error: 0, eye: 0, name: "", other: 0 };
   for (const o of shared.sceneObjects(chapter)) {
-    const values = scene.objects[o.id];
+    let values = scene.objects[o.id];
+    if (!grow) {
+      values = { ...shared.objectPorts(o, chapter, state, false) };
+      values.scale = values.scaleX;
+    }
     let placed = corners(values);
     let truth = truthCorners(o, state);
+    let eye = null;
     if (o.form === "sphere") {
       // A sphere looks the same however it is turned, so its rotation is not cabled:
       // compare the ends of its outline across and up the screen instead of corners.
@@ -377,13 +430,33 @@ function worstError(engine, out, width, height) {
         );
       placed = ends(c, r);
       truth = ends(pose.at, t);
+    } else if (grow) {
+      eye = eyeCorners(truth);
+      assert.ok(
+        holds(trueCorners(o, state, true), trueCorners(o, state)),
+        `${o.name}: the grown box holds the true one`,
+      );
     }
-    for (let k = 0; k < placed.length; k++) {
-      const a = screenPoint(placed[k], scene.inputs, width, height);
+    const errors = placed.map((p, k) => {
+      const a = screenPoint(p, scene.inputs, width, height);
       const b = camera.project(truth[k]);
-      const error = Math.hypot(a[0] - b[0], a[1] - b[1]);
-      if (error > worst.error) worst = { error, name: o.name };
-    }
+      return Math.hypot(a[0] - b[0], a[1] - b[1]);
+    });
+    // Where an axis is edge-on either end may be the one that grew: the eye-side corner
+    // is then whichever of the candidates stayed put.
+    let kept = -1;
+    if (eye)
+      for (const k of eye) if (kept < 0 || errors[k] < errors[kept]) kept = k;
+    errors.forEach((error, k) => {
+      const onEye = !eye || k === kept;
+      if (onEye) worst.eye = Math.max(worst.eye, error);
+      else worst.other = Math.max(worst.other, error);
+      const beyond = onEye ? error : error - allowance;
+      if (beyond > worst.error) {
+        worst.error = beyond;
+        worst.name = o.name;
+      }
+    });
   }
   return worst;
 }
@@ -394,60 +467,77 @@ function setMech(engine, id, value) {
   s.targetValue = value;
 }
 
-const worstByChapter = [];
-
 for (const [w, h] of [
   [402, 874],
   [390, 844],
 ]) {
-  test(`at ${w} x ${h} every object shows within 0.75 pt of the orthographic picture`, () => {
-    const engine = makeEngine();
-    engine.size = { width: w, height: h };
-    engine.frame();
-    for (let index = 0; index < CHAPTERS.length; index++) {
-      engine.context.loadChapter(index);
-      const chapter = CHAPTERS[index];
-      let worst = { error: 0 };
-      const check = (out) => {
-        const e = worstError(engine, out, w, h);
-        if (e.error > worst.error) worst = e;
-      };
-      check(engine.frame());
-      for (const m of chapter.mechanisms) {
-        const values = [];
-        m.stops.forEach((stop, i) => {
-          values.push(stop);
-          if (i > 0) values.push((stop + m.stops[i - 1]) / 2);
-        });
-        for (const v of values) {
-          setMech(engine, m.id, v);
-          check(engine.frame());
+  for (const grow of [false, true]) {
+    const what = grow
+      ? "grown on its hidden sides, each object's eye-side corner shows within 0.75 pt of the orthographic picture, the rest within the growth more"
+      : "the correction alone shows every corner within 0.75 pt of the orthographic picture";
+    test(`at ${w} x ${h}, ${what}`, () => {
+      const worstByChapter = [];
+      const engine = makeEngine();
+      engine.size = { width: w, height: h };
+      engine.frame();
+      for (let index = 0; index < CHAPTERS.length; index++) {
+        engine.context.loadChapter(index);
+        const chapter = CHAPTERS[index];
+        const worst = { error: 0, eye: 0, name: "", other: 0 };
+        const check = (out) => {
+          const e = worstError(engine, out, w, h, grow);
+          if (e.error > worst.error) {
+            worst.error = e.error;
+            worst.name = e.name;
+          }
+          worst.eye = Math.max(worst.eye, e.eye);
+          worst.other = Math.max(worst.other, e.other);
+        };
+        check(engine.frame());
+        for (const m of chapter.mechanisms) {
+          const values = [];
+          m.stops.forEach((stop, i) => {
+            values.push(stop);
+            if (i > 0) values.push((stop + m.stops[i - 1]) / 2);
+          });
+          for (const v of values) {
+            setMech(engine, m.id, v);
+            check(engine.frame());
+          }
+          setMech(engine, m.id, m.stops[m.initialStep]);
         }
-        setMech(engine, m.id, m.stops[m.initialStep]);
+        // A solved run: the marble, the wheel's blades and the crown as they move.
+        engine.context.game.sim.solveAll(true);
+        let out = engine.frame({ release: true });
+        for (
+          let i = 0;
+          i < 60 * 25 && engine.context.game.victoryAnim < 2;
+          i++
+        ) {
+          out = engine.frame();
+          if (i % 7 === 0) check(out);
+        }
+        assert.equal(out.won, true);
+        assert.ok(
+          worst.error < 0.75,
+          `chapter ${index + 1}: ${worst.error.toFixed(3)} pt at ${worst.name}`,
+        );
+        worstByChapter[index] = worst;
       }
-      // A solved run: the marble, the wheel's blades and the crown as they move.
-      engine.context.game.sim.solveAll(true);
-      let out = engine.frame({ release: true });
-      for (let i = 0; i < 60 * 25 && engine.context.game.victoryAnim < 2; i++) {
-        out = engine.frame();
-        if (i % 7 === 0) check(out);
-      }
-      assert.equal(out.won, true);
-      assert.ok(
-        worst.error < 0.75,
-        `chapter ${index + 1}: ${worst.error.toFixed(3)} pt at ${worst.name}`,
+      const allowance =
+        shared.GROW * new shared.Camera(CHAPTERS[0], w, h).scale * Math.SQRT2;
+      const lines = worstByChapter.map((x, i) =>
+        grow
+          ? `${CHAPTERS[i].numeral} ${x.eye.toFixed(3)} / ${x.other.toFixed(3)} pt`
+          : `${CHAPTERS[i].numeral} ${x.error.toFixed(3)} pt (${x.name})`,
       );
-      worstByChapter[index] = worst;
-    }
-    console.log(
-      `worst corner error by chapter at ${w} x ${h}: ${worstByChapter
-        .map(
-          (x, i) =>
-            `${CHAPTERS[i].numeral} ${x.error.toFixed(3)} pt (${x.name})`,
-        )
-        .join("; ")}`,
-    );
-  });
+      console.log(
+        grow
+          ? `grown, at ${w} x ${h}, worst eye-side / other corner (others allowed about ${(0.75 + allowance).toFixed(2)} pt): ${lines.join("; ")}`
+          : `ungrown, at ${w} x ${h}, worst corner: ${lines.join("; ")}`,
+      );
+    });
+  }
 }
 
 test("a chapter's scene is right on the first frame it is shown", () => {
@@ -465,6 +555,201 @@ test("a chapter's scene is right on the first frame it is shown", () => {
   assert.equal(out.chapter5, true);
   assert.equal(out.chapter1, false);
   assert.ok(worstError(engine, out, 402, 874).error < 0.75);
+});
+
+// ---------------------------------------------------------------------------
+// No gaps to see through
+
+// The faces of a box as it truly stands: for each of its own axes and both ends, the
+// outward normal, the center, and the two axes (with their lengths) it spans.
+function facesOf(pose) {
+  const m = shared.turnOf(pose.rot);
+  const axis = (i) => [m[0][i], m[1][i], m[2][i]];
+  const out = [];
+  for (let i = 0; i < 3; i++) {
+    for (const sign of [-1, 1]) {
+      const normal = axis(i).map((v) => v * sign);
+      const j = (i + 1) % 3;
+      const k = (i + 2) % 3;
+      out.push({
+        across: [axis(j), pose.size[j]],
+        center: pose.at.map((v, n) => v + (normal[n] * pose.size[i]) / 2),
+        i,
+        normal,
+        sign,
+        up: [axis(k), pose.size[k]],
+      });
+    }
+  }
+  return out;
+}
+
+// The part of convex polygon `points` (2D) inside the rectangle |x| <= a, |y| <= b.
+function clipToRectangle(points, a, b) {
+  let poly = points;
+  for (const [axis, limit, sign] of [
+    [0, a, 1],
+    [0, a, -1],
+    [1, b, 1],
+    [1, b, -1],
+  ]) {
+    const inside = (p) => sign * p[axis] <= limit + 1e-9;
+    const next = [];
+    for (let n = 0; n < poly.length; n++) {
+      const p = poly[n];
+      const q = poly[(n + 1) % poly.length];
+      if (inside(p)) next.push(p);
+      if (inside(p) !== inside(q)) {
+        const t = (sign * limit - p[axis]) / (q[axis] - p[axis]);
+        next.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
+      }
+    }
+    poly = next;
+    if (!poly.length) break;
+  }
+  return poly;
+}
+
+function area(poly) {
+  let sum = 0;
+  for (let n = 0; n < poly.length; n++) {
+    const p = poly[n];
+    const q = poly[(n + 1) % poly.length];
+    sum += p[0] * q[1] - q[0] * p[1];
+  }
+  return Math.abs(sum) / 2;
+}
+
+// Where a true point lands once its box is grown and placed by `values`: the point
+// moved onto the box's (grown) face `face`, in the box's own unit coordinates.
+function placedOnFace(point, grownPose, face, values) {
+  const m = shared.turnOf(grownPose.rot);
+  const d = point.map((v, n) => v - grownPose.at[n]);
+  const local = [0, 1, 2].map(
+    (i) =>
+      (m[0][i] * d[0] + m[1][i] * d[1] + m[2][i] * d[2]) / grownPose.size[i],
+  );
+  local[face.i] = face.sign * 0.5;
+  const p = placement(values);
+  const at = p.map(
+    (row) => row[0] * local[0] + row[1] * local[1] + row[2] * local[2] + row[3],
+  );
+  const n = [0, 1, 2].map((r) => p[r][face.i] * face.sign);
+  const length = Math.hypot(...n);
+  return { at, normal: n.map((v) => v / length) };
+}
+
+// For boxes that truly touch, the face turned away from the eye, grown and placed as
+// Tango places it, must reach the neighbour's face: the gap along its normal, sampled
+// at the corners and the middle of where the faces meet, must be none or less.
+function gapsOf(group, state, values) {
+  const found = [];
+  const poses = group.map((o) => ({
+    grown: shared.objectPose(o, state, true),
+    o,
+    true: shared.objectPose(o, state),
+  }));
+  for (let a = 0; a < poses.length; a++) {
+    for (let b = 0; b < poses.length; b++) {
+      if (a === b) continue;
+      for (const fa of facesOf(poses[a].true)) {
+        // The face turned away from the eye; an edge-on one has no side to take.
+        const toward = dot3(fa.normal, VIEW);
+        if (!(toward < -1e-6)) continue;
+        for (const fb of facesOf(poses[b].true)) {
+          if (dot3(fa.normal, fb.normal) > -1 + 1e-9) continue;
+          const off = fb.center.map((v, n) => v - fa.center[n]);
+          if (Math.abs(dot3(off, fa.normal)) > 1e-6) continue;
+          const [u, su] = fa.across;
+          const [w, sw] = fa.up;
+          const corners2 = [
+            [-1, -1],
+            [1, -1],
+            [1, 1],
+            [-1, 1],
+          ].map(([p, q]) => {
+            const c = fb.center.map(
+              (v, n) =>
+                v +
+                (p * fb.across[0][n] * fb.across[1]) / 2 +
+                (q * fb.up[0][n] * fb.up[1]) / 2,
+            );
+            const r = c.map((v, n) => v - fa.center[n]);
+            return [dot3(r, u), dot3(r, w)];
+          });
+          const shared2 = clipToRectangle(corners2, su / 2, sw / 2);
+          if (shared2.length < 3 || area(shared2) < 1e-6) continue;
+          const middle = [0, 1].map(
+            (n) => shared2.reduce((t, p) => t + p[n], 0) / shared2.length,
+          );
+          let worst = -Infinity;
+          for (const [x, y] of [...shared2, middle]) {
+            const point = fa.center.map((v, n) => v + u[n] * x + w[n] * y);
+            const pa = placedOnFace(
+              point,
+              poses[a].grown,
+              fa,
+              values[poses[a].o.id],
+            );
+            const pb = placedOnFace(
+              point,
+              poses[b].grown,
+              fb,
+              values[poses[b].o.id],
+            );
+            const gap = dot3(
+              pb.at.map((v, n) => v - pa.at[n]),
+              pa.normal,
+            );
+            worst = Math.max(worst, gap);
+          }
+          found.push({
+            gap: worst,
+            names: `${poses[a].o.name} / ${poses[b].o.name}`,
+          });
+        }
+      }
+    }
+  }
+  return found;
+}
+
+test("boxes that truly touch still meet once grown and corrected: no gap to see through", () => {
+  const engine = makeEngine();
+  engine.frame();
+  let pairs = 0;
+  let worst = { gap: -Infinity, names: "" };
+  const take = (found) => {
+    pairs += found.length;
+    for (const f of found) if (f.gap > worst.gap) worst = f;
+  };
+  for (let index = 0; index < CHAPTERS.length; index++) {
+    engine.context.loadChapter(index);
+    const chapter = CHAPTERS[index];
+    const name = `Chapter ${chapter.numeral} Scene`;
+    const boxes = shared
+      .sceneObjects(chapter)
+      .filter((o) => o.form === "box" && !o.kind);
+    const valuesNow = () =>
+      resolveScenes(document, engineNode.id, engine.frame())[name].objects;
+    let values = valuesNow();
+    const still = boxes.filter((o) => !o.mechanism);
+    take(gapsOf(still, engineState(engine), values));
+    for (const m of chapter.mechanisms) {
+      const group = boxes.filter((o) => o.mechanism?.id === m.id);
+      for (const stop of m.stops) {
+        setMech(engine, m.id, stop);
+        values = valuesNow();
+        take(gapsOf(group, engineState(engine), values));
+      }
+      setMech(engine, m.id, m.stops[m.initialStep]);
+    }
+  }
+  console.log(
+    `touching box pairs checked: ${pairs}; the widest gap left: ${worst.gap.toFixed(4)} (${worst.names}), below zero where the faces overlap`,
+  );
+  assert.ok(pairs > 0);
+  assert.ok(worst.gap <= 1e-9, `${worst.names}: a gap of ${worst.gap}`);
 });
 
 test("the marble's cabled place follows the simulation", () => {

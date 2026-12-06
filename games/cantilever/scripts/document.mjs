@@ -163,7 +163,8 @@ export function toneAlbedo(paletteId, tone) {
 // ---------------------------------------------------------------------------
 // Which of a moving object's ports need a cable. A port is left uncabled (stored at
 // the chapter's start) when that keeps the object within PRUNE_LIMIT points of where
-// the orthographic camera shows it over the whole range it moves through.
+// the orthographic camera shows it, grown as the scene grows it, over the whole range
+// it moves through.
 
 const PRUNE_LIMIT = 0.5;
 const SIZES = [
@@ -180,9 +181,10 @@ function sceneInputs(chapter) {
   };
 }
 
-// The true corners of an object in a state, in the world.
-export function trueCorners(o, state) {
-  const pose = objectPose(o, state);
+// The true corners of an object in a state, in the world; grown on its hidden sides
+// (as the scene places it) when `grow` is set.
+export function trueCorners(o, state, grow = false) {
+  const pose = objectPose(o, state, grow);
   const m = turnOf(pose.rot);
   const out = [];
   for (let k = 0; k < 8; k++) {
@@ -236,7 +238,7 @@ function worstError(o, chapter, states, fixed, cabled) {
     for (const key of portsFor(o))
       values[key] = cabled.has(key) ? ports[key] : fixed[key];
     const placed = corners(values);
-    const truth = trueCorners(o, state);
+    const truth = trueCorners(o, state, true);
     for (const [w, h] of SIZES) {
       const camera = new Camera(chapter, w, h);
       for (let k = 0; k < 8; k++) {

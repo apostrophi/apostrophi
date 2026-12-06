@@ -41,11 +41,13 @@
       .victory .row button { height: 42px; padding: 0 18px; font-size: 13px; font-weight: 600; border-radius: 999px; }
       .ghost { border: 1px solid rgba(251, 243, 232, 0.32); }
       .primary { color: #181724; background: var(--accent); }
+      .failure { position: absolute; inset: 0; display: none; place-items: center; padding: 40px; font-size: 15px; line-height: 1.5; color: #fbf3e8; text-align: center; background: #1d1c2b; }
+      .failure.shown { display: grid; }
     </style>
   </head>
   <body>
     <div class="phone" id="phone">
-      <canvas id="monument" width="804" height="1748"></canvas>
+      <canvas id="monument"></canvas>
       <div class="pill chapter">
         <button type="button" data-pulse="previous" aria-label="Previous monument">‹</button>
         <span class="numeral" id="numeral">I</span><span class="dot">·</span><span class="title" id="title"></span>
@@ -71,8 +73,9 @@
           <button type="button" class="primary" data-pulse="advance"><span id="next-label">Next Monument</span> ›</button>
         </div>
       </section>
+      <div class="failure" id="failure" role="alert"></div>
     </div>
-    <!-- Browser preview of the Tango prototype: the same engine and view scripts, with the chrome redrawn in HTML. -->
+    <!-- Browser preview of the Tango document: its engine patch runs here and its scene views are drawn with WebGL; the chrome is redrawn in HTML. -->
     <script type="module" src="./host.js"></script>
   </body>
 </html>

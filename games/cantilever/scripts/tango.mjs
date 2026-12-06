@@ -247,6 +247,11 @@ const SURROUNDINGS = {
   },
 };
 
+/** Surroundings.named: a preset by its name (any case), Studio for any other name. */
+export function surroundingsNamed(name) {
+  return SURROUNDINGS[String(name).toLowerCase()] || SURROUNDINGS.studio;
+}
+
 const saturate = (x) => Math.min(1, Math.max(0, x));
 const mixN = (a, b, t) => a + (b - a) * t;
 const smoothstep = (e0, e1, x) => {

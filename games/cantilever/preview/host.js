@@ -1,59 +1,56 @@
-// Hosts the Cantilever extension in a browser the way Tango hosts it: the engine patch
-// runs every frame with Tango's script prelude, the Monument view draws through Tango's
-// canvas recorder, and the recorded steps are painted here (rasterize.js).
+// Hosts the Cantilever document in a browser the way Tango hosts it: the engine patch
+// runs every frame with Tango's script prelude (patch.js), its outputs go through the
+// document's cables to the scene views, and the visible scene is drawn with WebGL
+// (renderer.js). The chrome is redrawn in HTML from the same outputs.
 
-import { rasterize } from "./rasterize.js";
-
-const SCRIPT_PRELUDE = `
-function point(x, y) { return { x: x || 0, y: y || 0, __type: "point" }; }
-function size(width, height) { return { width: width || 0, height: height || 0, __type: "size" }; }
-function color(hex) { return { hex: hex || "#000000", __type: "color" }; }
-function pulse(on) { return { on: !!on, __type: "pulse" }; }
-var inputs = {}, outputs = {}, everyFrame = false;
-`;
+import { loadPatch, sceneViews } from "./patch.js";
+import { createRenderer } from "./renderer.js";
 
 const W = 402;
 const H = 874;
+// The key a stored scene object keeps its kind of solid under.
+const FORM = "shape";
 
-async function source(path) {
-  const reply = await fetch(path);
-  if (!reply.ok) throw new Error(`${path}: ${reply.status}`);
-  return reply.text();
+const $ = (id) => document.getElementById(id);
+const canvas = $("monument");
+
+function fail(message) {
+  $("failure").textContent = message;
+  $("failure").classList.add("shown");
+  document.body.dataset.failure = message;
 }
 
-const [engineSource, viewSource, canvasSource] = await Promise.all([
-  source("../Cantilever.tangoextension/patches/engine.js"),
-  source("../Cantilever.tangoextension/views/monument.js"),
-  source("../test/fixtures/tango-canvas.js"),
-]);
+let renderer;
+try {
+  renderer = createRenderer(canvas);
+} catch (error) {
+  fail(error.message);
+  throw error;
+}
 
-// Each script gets a scope of its own, as each Tango patch and view kind does.
-const engine = new Function(
-  `${SCRIPT_PRELUDE}${engineSource}\nreturn { evaluate: evaluate, game: function () { return game; }, loadChapter: loadChapter };`,
-)();
-const view = new Function(`${viewSource}\nreturn draw;`)();
-const measure = (text, size) => String(text).length * size * 0.55;
-const [beginDrawing, takeDrawing] = new Function(
-  "__measure",
-  `return (\n${canvasSource}\n);`,
-)(measure);
+const reply = await fetch("../Cantilever.tango/document.json");
+if (!reply.ok)
+  throw new Error(`../Cantilever.tango/document.json: ${reply.status}`);
+const tango = await reply.json();
+const engineNode = tango.graph.nodes.find((n) => n.kind === "javascript");
+if (!engineNode) throw new Error("The document has no JavaScript patch.");
+const patch = loadPatch(engineNode.script);
+const views = sceneViews(tango, engineNode.id, FORM);
+const screenFill = tango.screen.properties.fill?.value ?? null;
+const pulseNames = patch.inputPorts
+  .filter((p) => p.type === "pulse")
+  .map((p) => p.id);
 
-const canvas = document.getElementById("monument");
-const ctx = canvas.getContext("2d");
-const $ = (id) => document.getElementById(id);
-
-const held = { down: false, position: { x: 0, y: 0, __type: "point" } };
+const held = { down: false, position: { x: 0, y: 0 } };
 const pulses = new Set();
-let time = 0;
 let paused = false;
-let lastOutputs = {};
+let lastOutputs = null;
 
 function pointFrom(event) {
   const r = canvas.getBoundingClientRect();
   return {
     x: ((event.clientX - r.left) / r.width) * W,
     y: ((event.clientY - r.top) / r.height) * H,
-    __type: "point",
   };
 }
 canvas.addEventListener("pointerdown", (e) => {
@@ -73,45 +70,43 @@ for (const button of document.querySelectorAll("[data-pulse]")) {
   button.addEventListener("click", () => pulses.add(button.dataset.pulse));
 }
 
+// One run of the patch: the stage's pointer and size, and the buttons pressed since.
 function step(dt) {
-  const inputs = {
+  const given = {
     down: held.down,
     position: held.position,
-    size: { width: W, height: H, __type: "size" },
-    chapter: 1,
+    size: { height: H, width: W },
   };
-  for (const p of [
-    "release",
-    "previous",
-    "next",
-    "reset",
-    "hint",
-    "sound",
-    "replay",
-    "advance",
-  ])
-    inputs[p] = pulses.has(p);
+  for (const name of pulseNames) given[name] = pulses.has(name);
   pulses.clear();
-  const outputs = {};
-  engine.evaluate(inputs, outputs, time);
-  time += dt;
-  lastOutputs = outputs;
-  return outputs;
+  lastOutputs = patch.run(given, dt);
+  return lastOutputs;
+}
+
+// A color output (#RRGGBB or #RRGGBBAA) as CSS.
+function css(hex) {
+  const text = String(hex);
+  if (text.length !== 9) return text;
+  const n = (i) => Number.parseInt(text.slice(i, i + 2), 16);
+  return `rgba(${n(1)},${n(3)},${n(5)},${n(7) / 255})`;
 }
 
 function show(o) {
-  const recorder = beginDrawing(W, H);
-  view(recorder, { scene: o.scene }, { width: W, height: H }, time);
-  const ops = JSON.parse(takeDrawing());
-  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-  ctx.clearRect(0, 0, W, H);
-  rasterize(ctx, ops);
+  const scale = window.devicePixelRatio || 1;
+  const r = canvas.getBoundingClientRect();
+  const width = Math.max(1, Math.round(r.width * scale));
+  const height = Math.max(1, Math.round(r.height * scale));
+  if (canvas.width !== width || canvas.height !== height) {
+    canvas.width = width;
+    canvas.height = height;
+  }
+  const drawn = renderer.draw(views.resolve(o), screenFill, width, height);
 
   const root = document.documentElement.style;
-  root.setProperty("--chrome", hexToCss(o.chrome.hex));
-  root.setProperty("--text", hexToCss(o.chromeText.hex));
-  root.setProperty("--border", hexToCss(o.chromeBorder.hex));
-  root.setProperty("--accent", hexToCss(o.accent.hex));
+  root.setProperty("--chrome", css(o.chrome));
+  root.setProperty("--text", css(o.chromeText));
+  root.setProperty("--border", css(o.chromeBorder));
+  root.setProperty("--accent", css(o.accent));
   $("numeral").textContent = o.numeral;
   $("title").textContent = o.title;
   $("subtitle").textContent = o.subtitle;
@@ -127,13 +122,7 @@ function show(o) {
   $("victory-title").textContent = o.victoryTitle;
   $("victory-note").textContent = o.victoryNote;
   $("next-label").textContent = o.nextLabel;
-  return ops.length;
-}
-
-function hexToCss(hex) {
-  if (hex.length !== 9) return hex;
-  const n = (i) => Number.parseInt(hex.slice(i, i + 2), 16);
-  return `rgba(${n(1)},${n(3)},${n(5)},${n(7) / 255})`;
+  return drawn;
 }
 
 let last = null;
@@ -145,23 +134,41 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 
-// For scripted screenshots (scripts/preview-shots.mjs).
+const game = () => patch.scope.game();
+
+// For scripted pictures and checks (scripts/preview-shots.mjs).
 window.cantilever = {
+  chapter(index, solved) {
+    patch.scope.loadChapter(index);
+    if (solved) game().sim.solveAll(true);
+  },
+  // Where each mechanism a player can move is grabbed, in the stage's points.
+  handles() {
+    const sim = game().sim;
+    const camera = new patch.scope.Camera(sim.chapter, W, H);
+    return sim.chapter.mechanisms
+      .filter((m) => !m.autoOnly)
+      .map((m) => {
+        const [x, y] = camera.project(patch.scope.handleOf(m));
+        return { id: m.id, kind: m.kind, stops: m.stops, x, y };
+      });
+  },
   pause() {
     paused = true;
-  },
-  chapter(index, solved) {
-    engine.loadChapter(index);
-    if (solved) engine.game().sim.solveAll(true);
   },
   pulse(name) {
     pulses.add(name);
   },
+  // Steps the patch at 1/60 s for `seconds`, then draws once; gives how many objects were drawn.
   run(seconds) {
-    for (let t = 0; t < seconds; t += 1 / 60) step(1 / 60);
+    const frames = Math.max(1, Math.round(seconds * 60));
+    for (let i = 0; i < frames; i++) step(1 / 60);
     return show(lastOutputs);
   },
   status() {
-    return engine.game().sim.marble.status;
+    return game().sim.marble.status;
+  },
+  value(id) {
+    return game().sim.getMechValue(id);
   },
 };

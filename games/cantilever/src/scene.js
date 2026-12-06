@@ -15,6 +15,15 @@
 // onto the ray from the object to the eye: seen from the eye, it then looks as it does
 // seen along v. Within an object the error grows with its size, so no object is longer
 // than MOST_LENGTH along any of its axes.
+//
+// The growth: each object is corrected on its own, so faces that meet in the true
+// monument end up a hair apart, and the eye would see through the gap. Every gap lies
+// between a face turned away from the eye and a neighbour's face turned toward it, so
+// each box is grown by GROW on its sides that face away from the eye (cylinders and
+// cones on their flat ends): what it gains tucks inside its neighbour, and the three
+// faces the eye sees stay where they were. Thin pieces laid on a face (doorways, sills,
+// pips, rails, the chime plate) are not grown: a gap behind one shows only the face it lies
+// on, and growing it would change the outline the eye sees.
 
 var SCENE_FOV = 5;
 // oxlint-disable-next-line no-unused-vars -- read by engine.js and scripts/document.mjs.
@@ -23,6 +32,7 @@ var SCENE_YAW = 45;
 var SCENE_PITCH = 35.264389682754654; // asin(1 / sqrt(3))
 var VIEW_AXIS = [INV_SQRT3, INV_SQRT3, INV_SQRT3];
 var MOST_LENGTH = 1.25;
+var GROW = 0.03;
 var DEGREES = 180 / Math.PI;
 
 function sceneDistance(chapter) {
@@ -133,23 +143,34 @@ function anglesOf(m) {
 // Where to put an object whose true center is `p` (scene coordinates: world minus the
 // chapter's camera target), of `size`, turned by `rot`, so the camera at distance D
 // shows it as the orthographic camera would. Returns the object's port values.
-function correct(p, size, rot, distance) {
+//
+// The correction moves and turns each object about its own center, so two objects that
+// meet agree on the screen but not quite in depth: a hundredth of a unit or two, more
+// the further from the middle of the view. A thin piece laid on a face (a doorway, a
+// sill, a pip) stands proud of it by less than that, so it is corrected about its
+// host's center instead (`pivot`, the host's true center): the same move, scale and
+// turn as the host, and the two stay as far apart in depth as they truly are.
+function correct(p, size, rot, distance, pivot) {
   const v = VIEW_AXIS;
-  const d = p[0] * v[0] + p[1] * v[1] + p[2] * v[2];
+  const h = pivot || p;
+  const d = h[0] * v[0] + h[1] * v[1] + h[2] * v[2];
   const s = 1 - d / distance;
-  const q = [
-    d * v[0] + (p[0] - d * v[0]) * s,
-    d * v[1] + (p[1] - d * v[1]) * s,
-    d * v[2] + (p[2] - d * v[2]) * s,
+  const at = [
+    d * v[0] + (h[0] - d * v[0]) * s,
+    d * v[1] + (h[1] - d * v[1]) * s,
+    d * v[2] + (h[2] - d * v[2]) * s,
   ];
   const ray = [
-    distance * v[0] - q[0],
-    distance * v[1] - q[1],
-    distance * v[2] - q[2],
+    distance * v[0] - at[0],
+    distance * v[1] - at[1],
+    distance * v[2] - at[2],
   ];
   const length = Math.hypot(ray[0], ray[1], ray[2]);
   const r = [ray[0] / length, ray[1] / length, ray[2] / length];
-  const angles = anglesOf(turnTimes(turnBetween(v, r), turnOf(rot)));
+  const toward = turnBetween(v, r);
+  const away = turnPoint(toward, [p[0] - h[0], p[1] - h[1], p[2] - h[2]]);
+  const q = [at[0] + away[0] * s, at[1] + away[1] * s, at[2] + away[2] * s];
+  const angles = anglesOf(turnTimes(toward, turnOf(rot)));
   return {
     x: q[0],
     y: q[1],
@@ -161,6 +182,31 @@ function correct(p, size, rot, distance) {
     scaleY: size[1] * s,
     scaleZ: size[2] * s,
   };
+}
+
+// Which of an object's own axes grow (0, 1, 2 for x, y, z).
+function growingAxes(o) {
+  if (o.grow === false || o.kind === "crown") return [];
+  if (o.form === "box") return [0, 1, 2];
+  if (o.form === "cylinder" || o.form === "cone") return [1];
+  return [];
+}
+
+// An object grown by GROW along each of `axes` at the end that faces away from the eye:
+// its new center and size. Taken before `correct`, from the object's turn as it stands.
+function grown(center, size, rot, axes) {
+  const m = turnOf(rot);
+  const v = VIEW_AXIS;
+  const at = center.slice();
+  const out = size.slice();
+  for (let k = 0; k < axes.length; k++) {
+    const i = axes[k];
+    const n = [m[0][i], m[1][i], m[2][i]];
+    const side = n[0] * v[0] + n[1] * v[1] + n[2] * v[2] >= 0 ? -1 : 1;
+    out[i] = size[i] + GROW;
+    for (let j = 0; j < 3; j++) at[j] += (n[j] * side * GROW) / 2;
+  }
+  return { at: at, size: out };
 }
 
 // ---- The objects of a chapter ----
@@ -296,6 +342,8 @@ function addSegment(list, seg) {
   const cell = seg.cell;
   const extra = seg.mechId ? { mech: seg.mechId } : null;
   const drop = seg.outDir === "drop";
+  // What the pieces laid on this segment are corrected with (see `correct`).
+  let body = null;
 
   if (seg.isTurntable) {
     list.add(
@@ -333,7 +381,7 @@ function addSegment(list, seg) {
       extra,
     );
   } else {
-    list.add(
+    body = list.add(
       `${seg.id} Base`,
       "box",
       [1, 0.76, 1],
@@ -358,6 +406,8 @@ function addSegment(list, seg) {
           mech: seg.mechId,
           rot: { x: 90, y: 0, z: 0 },
           glow: seg.mechId,
+          grow: false,
+          host: body,
         },
       );
       list.add(
@@ -370,6 +420,8 @@ function addSegment(list, seg) {
           mech: seg.mechId,
           rot: { x: 0, y: 0, z: 90 },
           glow: seg.mechId,
+          grow: false,
+          host: body,
         },
       );
     }
@@ -408,7 +460,7 @@ function addSegment(list, seg) {
       [0.36, 0.03, 0.36],
       offset(cell, [0, 0.31, 0]),
       "gold",
-      extra,
+      { ...extra, grow: false, host: body },
     );
   }
 
@@ -474,7 +526,7 @@ function addBlock(list, block) {
   const tone = block.tone || "stone";
   const name = `${block.kind} ${cell.join(",")}`;
   if (block.kind === "rail_bed") {
-    list.add(
+    const bed = list.add(
       `${name} Bed`,
       "box",
       [1, 0.18, 1],
@@ -482,7 +534,10 @@ function addBlock(list, block) {
       tone,
     );
     const rail = block.axis === "x" ? [0.98, 0.03, 0.14] : [0.14, 0.03, 0.98];
-    list.add(`${name} Rail`, "box", rail, offset(cell, [0, 0.5, 0]), "gold");
+    list.add(`${name} Rail`, "box", rail, offset(cell, [0, 0.5, 0]), "gold", {
+      grow: false,
+      host: bed,
+    });
     return;
   }
   if (block.kind === "emitter_canopy") {
@@ -572,7 +627,7 @@ function addBlock(list, block) {
     }
     return;
   }
-  list.add(`${name} Block`, "box", [1, 1, 1], cell.slice(), tone);
+  const host = list.add(`${name} Block`, "box", [1, 1, 1], cell.slice(), tone);
   if (block.kind === "arch_block") {
     // A dark doorway on the +z and +x faces: a slot under a round head, on a sill.
     for (const face of ["z", "x"]) {
@@ -586,6 +641,8 @@ function addBlock(list, block) {
           offset(cell, placed),
           partTone,
           {
+            grow: false,
+            host: host,
             rot: { x: rot, y: turn, z: 0 },
           },
         );
@@ -686,9 +743,14 @@ function isDynamic(o) {
 }
 
 // Whether an object's size is the same along its three axes, so `scale` alone sizes it.
+// A cylinder or cone grows along its height only, so it is never the same every way.
 // oxlint-disable-next-line no-unused-vars -- read by engine.js and scripts/document.mjs.
 function isUniform(o) {
-  return o.size[0] === o.size[1] && o.size[1] === o.size[2];
+  return (
+    o.size[0] === o.size[1] &&
+    o.size[1] === o.size[2] &&
+    growingAxes(o).length !== 1
+  );
 }
 
 // What moves: mechanism values by id, wheel angles (radians) by segment id, the time,
@@ -717,8 +779,9 @@ function initialSceneState(chapter) {
   });
 }
 
-// Where an object truly is in the world (no correction): its center, turn and size.
-function objectPose(o, state) {
+// Where an object truly is in the world (no correction): its center, turn and size;
+// grown on its hidden sides when `grow` is set.
+function objectPose(o, state, grow) {
   let at = o.at;
   let rot = o.rot;
   let size = o.size;
@@ -749,18 +812,26 @@ function objectPose(o, state) {
     if (o.mechanism.kind === "rotator")
       rot = { x: rot.x, y: rot.y + value, z: rot.z };
   }
+  if (grow) {
+    const g = grown(at, size, rot, growingAxes(o));
+    at = g.at;
+    size = g.size;
+  }
   return { at: at, rot: rot, size: size };
 }
 
-// The ports that place an object in the chapter's scene view.
+// The ports that place an object in the chapter's scene view, grown unless `grow` is
+// false (the tests check the correction alone that way).
 // oxlint-disable-next-line no-unused-vars -- read by engine.js and scripts/document.mjs.
-function objectPorts(o, chapter, state) {
-  const pose = objectPose(o, state);
+function objectPorts(o, chapter, state, grow) {
+  const pose = objectPose(o, state, grow !== false);
   const target = chapter.cameraTarget;
+  const scene = (p) => [p[0] - target[0], p[1] - target[1], p[2] - target[2]];
   return correct(
-    [pose.at[0] - target[0], pose.at[1] - target[1], pose.at[2] - target[2]],
+    scene(pose.at),
     pose.size,
     pose.rot,
     sceneDistance(chapter),
+    o.host ? scene(objectPose(o.host, state, grow !== false).at) : null,
   );
 }
